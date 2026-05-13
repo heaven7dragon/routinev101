@@ -30,121 +30,56 @@
     line-height: 1.5;
     padding: 20px 16px 80px;
   }
+  h1 { font-size: 1.6rem; font-weight: 700; text-align: center; color: var(--gold); margin-bottom: 6px; }
+  .subtitle { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
+  .rule-box { background: #1a1f30; border: 2px solid var(--gold); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; color: var(--gold); font-size: 0.9rem; text-align: center; font-weight: 600; }
 
-  h1 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    text-align: center;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-  .subtitle {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-bottom: 20px;
-  }
-
-  .rule-box {
-    background: #1a1f30;
-    border: 2px solid var(--gold);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-    color: var(--gold);
-    font-size: 0.9rem;
-    text-align: center;
-    font-weight: 600;
-  }
+  /* TRACKER */
+  .tracker { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .tracker h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 14px; }
+  .tracker-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+  .tracker-day { text-align: center; }
+  .td-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .td-pct { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 2px; font-size: 0.75rem; font-weight: 700; color: var(--text); min-height: 36px; display: flex; align-items: center; justify-content: center; }
+  .td-pct.done-full { background: rgba(74,222,128,0.15); border-color: var(--hip); color: var(--hip); }
+  .td-pct.done-part { background: rgba(251,191,36,0.1); border-color: var(--gold); color: var(--gold); }
+  .weekly-total { text-align: center; padding: 10px; background: var(--card); border-radius: 8px; font-size: 0.85rem; color: var(--muted); }
+  .weekly-total strong { color: var(--gold); font-size: 1rem; }
+  .copy-btn { display: block; width: 100%; margin-top: 10px; padding: 10px; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
 
   /* TABS */
-  .tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    margin-bottom: 20px;
-  }
-  .tab {
-    flex-shrink: 0;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-  .tab.blue { border-color: #60a5fa; color: #60a5fa; background: rgba(96,165,250,0.12); }
-  .tab.pink { border-color: #f472b6; color: #f472b6; background: rgba(244,114,182,0.12); }
-  .tab.green { border-color: #4ade80; color: #4ade80; background: rgba(74,222,128,0.12); }
-  .tab.grey { border-color: #4b5563; color: #6b7280; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; }
+  .tab { flex-shrink: 0; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: Arial, Helvetica, sans-serif; transition: all 0.15s; }
+  .tab.active { border-color: var(--gold); color: var(--gold); background: rgba(251,191,36,0.1); }
 
   /* PANELS */
   .panel { display: none; }
   .panel.active { display: block; }
 
   /* DAY HEADER */
-  .day-header { margin-bottom: 16px; }
   .day-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
-  .day-desc { font-size: 0.85rem; color: var(--muted); }
+  .day-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
 
   /* PROGRESS */
-  .prog-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 20px;
-  }
+  .prog-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 20px; }
   .prog-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
-  .prog-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .prog-label { font-size: 0.8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
   .prog-pct { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
   .bar-track { background: var(--border); border-radius: 8px; height: 8px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, #60a5fa, #f472b6); transition: width 0.4s; }
 
   /* SECTION LABEL */
-  .sec-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin: 20px 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .sec-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
   .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  /* TREADMILL CARD */
-  .treadmill-card {
-    background: #1c1e10;
-    border: 2px solid var(--gold);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
+  /* CARDS */
+  .treadmill-card { background: #1c1e10; border: 2px solid var(--gold); border-radius: 12px; padding: 16px; margin-bottom: 10px; cursor: pointer; position: relative; overflow: hidden; }
   .treadmill-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
   .treadmill-card.done { opacity: 0.4; }
   .treadmill-card.done .circle { background: var(--gold); border-color: var(--gold); }
   .treadmill-card.done .circle svg { opacity: 1; }
 
-  /* EXERCISE CARD */
-  .ex-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-  }
+  .ex-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 10px; cursor: pointer; position: relative; overflow: hidden; }
   .ex-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
   .ex-card.knee::before { background: var(--knee); }
   .ex-card.hip::before { background: var(--hip); }
@@ -158,68 +93,19 @@
   .ex-card.done .circle svg { opacity: 1; }
 
   .card-inner { display: flex; gap: 14px; align-items: flex-start; }
-  .circle {
-    width: 28px; height: 28px; border-radius: 50%;
-    border: 2px solid var(--border);
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    margin-top: 2px;
-  }
+  .circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
   .circle svg { opacity: 0; }
   .card-body { flex: 1; }
-
-  .ex-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
-  .badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: rgba(255,255,255,0.07);
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-
-  .sets-reps {
-    background: rgba(251,191,36,0.1);
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin: 8px 0;
-    font-size: 0.85rem;
-    color: var(--gold);
-    font-weight: 600;
-  }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.07); color: var(--muted); margin-bottom: 6px; }
+  .ex-name { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .sets-reps { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 0.85rem; color: var(--gold); font-weight: 600; }
   .sets-reps span { color: #fff; font-weight: 400; }
-
   .ex-desc { font-size: 0.85rem; color: #9aa3bc; line-height: 1.6; margin-bottom: 6px; }
   .warn { font-size: 0.82rem; color: #f87171; margin-top: 4px; font-weight: 600; }
-
   .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .timer-btn {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.8rem;
-    color: var(--gold);
-    background: rgba(251,191,36,0.08);
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 20px;
-    padding: 4px 12px;
-    cursor: pointer;
-  }
+  .timer-btn { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; color: var(--gold); background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.3); border-radius: 20px; padding: 4px 12px; cursor: pointer; }
   .timer-btn.running { background: rgba(251,191,36,0.25); color: #fff; font-weight: 700; }
-  .yt-btn {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.8rem;
-    color: #f87171;
-    background: rgba(248,113,113,0.08);
-    border: 1px solid rgba(248,113,113,0.3);
-    border-radius: 20px;
-    padding: 4px 12px;
-    text-decoration: none;
-    cursor: pointer;
-  }
+  .yt-btn { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; color: #f87171; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.3); border-radius: 20px; padding: 4px 12px; text-decoration: none; }
 
   /* REST */
   .rest-box { text-align: center; padding: 50px 20px; }
@@ -227,75 +113,14 @@
   .rest-box h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
   .rest-box p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 280px; margin: 0 auto; }
 
-  /* WEEKLY TRACKER */
-  .tracker {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 20px;
-  }
-  .tracker h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 14px; }
-  .tracker-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
-  .tracker-day { text-align: center; }
-  .tracker-day .td-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-  .tracker-day .td-pct {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 2px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text);
-    min-height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .tracker-day .td-pct.done-full { background: rgba(74,222,128,0.15); border-color: var(--hip); color: var(--hip); }
-  .tracker-day .td-pct.done-part { background: rgba(251,191,36,0.1); border-color: var(--gold); color: var(--gold); }
-
-  .weekly-total {
-    text-align: center;
-    padding: 10px;
-    background: var(--card);
-    border-radius: 8px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .weekly-total strong { color: var(--gold); font-size: 1rem; }
-
-  .copy-btn {
-    display: block;
-    width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--muted);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-  }
-
   .complete-msg { text-align: center; padding: 16px; font-size: 1.1rem; font-weight: 700; color: var(--gold); display: none; }
-  .reset-btn {
-    display: block; width: 100%; margin-top: 12px; padding: 13px;
-    background: transparent; border: 1px solid var(--border); border-radius: 10px;
-    color: var(--muted); font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
-  }
+  .reset-btn { display: block; width: 100%; margin-top: 12px; padding: 13px; background: transparent; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
 </style>
 </head>
 <body>
 
 <h1>My Mobility Routine</h1>
-<div class="subtitle">Treadmill warm-up · Rehab exercises · Rest Sunday or full combo</div>
-
+<div class="subtitle">Treadmill warm-up · Rehab exercises · Full combo Sunday</div>
 <div class="rule-box">⚠️ Golden Rule: Stop if you feel sharp or joint pain. Stay in your pain-free range always.</div>
 
 <!-- WEEKLY TRACKER -->
@@ -316,72 +141,73 @@
 
 <!-- TABS -->
 <div class="tabs">
-  <div class="tab blue" onclick="showDay('mon')">Mon</div>
-  <div class="tab pink" onclick="showDay('tue')">Tue</div>
-  <div class="tab blue" onclick="showDay('wed')">Wed</div>
-  <div class="tab pink" onclick="showDay('thu')">Thu</div>
-  <div class="tab blue" onclick="showDay('fri')">Fri</div>
-  <div class="tab pink" onclick="showDay('sat')">Sat</div>
-  <div class="tab green" onclick="showDay('sun')">Sun</div>
+  <div class="tab" id="tab-mon" onclick="showDay('mon')">Mon</div>
+  <div class="tab" id="tab-tue" onclick="showDay('tue')">Tue</div>
+  <div class="tab" id="tab-wed" onclick="showDay('wed')">Wed</div>
+  <div class="tab" id="tab-thu" onclick="showDay('thu')">Thu</div>
+  <div class="tab" id="tab-fri" onclick="showDay('fri')">Fri</div>
+  <div class="tab" id="tab-sat" onclick="showDay('sat')">Sat</div>
+  <div class="tab" id="tab-sun" onclick="showDay('sun')">Sun</div>
 </div>
 
-<!-- MON -->
+<!-- PANELS -->
 <div class="panel" id="panel-mon">
-  <div class="day-header"><div class="day-title">Monday 💙</div><div class="day-desc">Treadmill warm-up · Standing + Elbow + Neck + Shoulder + Ankle exercises</div></div>
+  <div class="day-title">Monday 💙</div>
+  <div class="day-desc">Treadmill warm-up · Standing + Elbow + Neck + Shoulder + Ankle</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-mon">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-mon" style="width:0%"></div></div></div>
   <div id="ex-mon"></div>
   <div class="complete-msg" id="done-mon">🌟 Monday Complete! Well done.</div>
   <button class="reset-btn" onclick="resetDay('mon')">↺ Reset Monday</button>
 </div>
 
-<!-- TUE -->
 <div class="panel" id="panel-tue">
-  <div class="day-header"><div class="day-title">Tuesday 💗</div><div class="day-desc">Treadmill warm-up · Seated exercises only — lighter day for your joints</div></div>
+  <div class="day-title">Tuesday 💗</div>
+  <div class="day-desc">Treadmill warm-up · Seated exercises only — lighter day</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-tue">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-tue" style="width:0%"></div></div></div>
   <div id="ex-tue"></div>
   <div class="complete-msg" id="done-tue">🌟 Tuesday Complete! Well done.</div>
   <button class="reset-btn" onclick="resetDay('tue')">↺ Reset Tuesday</button>
 </div>
 
-<!-- WED -->
 <div class="panel" id="panel-wed">
-  <div class="day-header"><div class="day-title">Wednesday 💙</div><div class="day-desc">Treadmill warm-up · Standing + Elbow + Neck + Shoulder + Ankle exercises</div></div>
+  <div class="day-title">Wednesday 💙</div>
+  <div class="day-desc">Treadmill warm-up · Standing + Elbow + Neck + Shoulder + Ankle</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-wed">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-wed" style="width:0%"></div></div></div>
   <div id="ex-wed"></div>
   <div class="complete-msg" id="done-wed">🌟 Wednesday Complete! Well done.</div>
   <button class="reset-btn" onclick="resetDay('wed')">↺ Reset Wednesday</button>
 </div>
 
-<!-- THU -->
 <div class="panel" id="panel-thu">
-  <div class="day-header"><div class="day-title">Thursday 💗</div><div class="day-desc">Treadmill warm-up · Seated exercises only — lighter day for your joints</div></div>
+  <div class="day-title">Thursday 💗</div>
+  <div class="day-desc">Treadmill warm-up · Seated exercises only — lighter day</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-thu">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-thu" style="width:0%"></div></div></div>
   <div id="ex-thu"></div>
   <div class="complete-msg" id="done-thu">🌟 Thursday Complete! Well done.</div>
   <button class="reset-btn" onclick="resetDay('thu')">↺ Reset Thursday</button>
 </div>
 
-<!-- FRI -->
 <div class="panel" id="panel-fri">
-  <div class="day-header"><div class="day-title">Friday 💙</div><div class="day-desc">Treadmill warm-up · Standing + Elbow + Neck + Shoulder + Ankle exercises</div></div>
+  <div class="day-title">Friday 💙</div>
+  <div class="day-desc">Treadmill warm-up · Standing + Elbow + Neck + Shoulder + Ankle</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-fri">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-fri" style="width:0%"></div></div></div>
   <div id="ex-fri"></div>
   <div class="complete-msg" id="done-fri">🌟 Friday Complete! Well done.</div>
   <button class="reset-btn" onclick="resetDay('fri')">↺ Reset Friday</button>
 </div>
 
-<!-- SAT -->
 <div class="panel" id="panel-sat">
-  <div class="day-header"><div class="day-title">Saturday 💗</div><div class="day-desc">Treadmill warm-up · Seated exercises only — lighter day for your joints</div></div>
+  <div class="day-title">Saturday 💗</div>
+  <div class="day-desc">Treadmill warm-up · Seated exercises only — lighter day</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-sat">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-sat" style="width:0%"></div></div></div>
   <div id="ex-sat"></div>
   <div class="complete-msg" id="done-sat">🌟 Saturday Complete! Well done.</div>
   <button class="reset-btn" onclick="resetDay('sat')">↺ Reset Saturday</button>
 </div>
 
-<!-- SUN -->
 <div class="panel" id="panel-sun">
-  <div class="day-header"><div class="day-title">Sunday 💚</div><div class="day-desc">Full combined routine · Walking at work replaces treadmill today</div></div>
+  <div class="day-title">Sunday 💚</div>
+  <div class="day-desc">Full combined routine · Walking at work replaces treadmill</div>
   <div class="prog-wrap"><div class="prog-top"><span class="prog-label">Today's Progress</span><span class="prog-pct" id="pct-sun">0%</span></div><div class="bar-track"><div class="bar-fill" id="bar-sun" style="width:0%"></div></div></div>
   <div id="ex-sun"></div>
   <div class="complete-msg" id="done-sun">🌟 Sunday Complete! Amazing work this week.</div>
@@ -389,224 +215,260 @@
 </div>
 
 <script>
-const SVG = '<svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var SVG = '<svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-const TREADMILL = {
-  treadmill: true,
-  name: '🏃 Treadmill Walk — Warm Up',
-  badge: '🏃 Cardio',
-  sets: '1 session',
-  reps: '20–30 minutes at comfortable pace',
-  desc: 'Walk at a gentle pace. Keep posture upright — imagine a string pulling your head toward the ceiling, this decompresses your upper back arthritis. Let arms swing loosely, do not clench your fists. If incline causes hip pinching, drop back to flat. Duration matters more than speed.',
-  timer: 1200,
-  yt: 'treadmill+walking+posture+tips+gentle'
-};
+var TREADMILL = { treadmill:true, type:'treadmill', name:'Treadmill Walk — Warm Up', badge:'Cardio - Do This First', sets:'1 session', reps:'20 to 30 minutes at comfortable pace', desc:'Walk at a gentle pace. Keep posture upright — imagine a string pulling your head toward the ceiling. This decompresses your upper back arthritis. Let arms swing loosely, do not clench your fists. If incline causes hip pinching, drop back to flat. Duration matters more than speed.', timer:1200, yt:'treadmill+walking+posture+tips+gentle' };
 
-const SEATED = [
-  { type:'knee', name:'Seated Marching', badge:'🪑 Seated · Knee & Hip', sets:'2 sets', reps:'10 lifts each leg, slow pace', desc:'Sit upright, lift one knee at a time as if marching in slow motion. Hold each lift 1–2 seconds then lower. Rest 30 seconds between sets.', timer:60, yt:'seated+marching+exercise+gentle+mobility' },
-  { type:'knee', name:'Seated Leg Extensions', badge:'🪑 Seated · Knee', sets:'2 sets', reps:'8–10 reps each leg', desc:'Straighten one leg out in front, hold for 3 seconds, lower slowly. Go only as straight as comfortable. Build to 3 sets and 12 reps as you get stronger.', timer:90, yt:'seated+leg+extension+chair+knee+strength' },
-  { type:'hip', name:'Seated Hip Opening', badge:'🪑 Seated · Hip', sets:'2 sets', reps:'Hold 20–30 seconds each side', desc:'Place your right ankle on your left knee. Gently let the right knee drop toward the floor. Hold without forcing. Switch sides. Rest 20 seconds between sets.', timer:30, yt:'seated+figure+four+hip+stretch+chair+gentle' },
-  { type:'knee', name:'Seated Heel Raises', badge:'🪑 Seated · Knee & Ankle', sets:'2 sets', reps:'15 reps, both feet together', desc:'Both feet flat on floor, raise both heels slowly and lower. Activates calves and improves circulation around the knee and ankle joint. Slow and controlled.', timer:45, yt:'seated+heel+raises+calf+exercise+chair' },
-  { type:'shoulder', name:'Shoulder Rolls', badge:'🪑 Seated · Shoulder', sets:'2 sets', reps:'8 forward, 8 backward', desc:'Roll both shoulders in full slow circles — forward then backward. Lubricates the shoulder joint and loosens the upper back. Keep the movement smooth.', timer:40, yt:'shoulder+rolls+mobility+exercise+gentle' },
-  { type:'shoulder', name:'Pendulum Swings', badge:'🪑 Seated · Shoulder', sets:'2 sets', reps:'10 small circles each direction, each arm', desc:'Lean forward slightly in your chair. Let one arm hang loose and swing it gently in small circles — like a pendulum. Do not use muscle force, let gravity do the work. This is the key exercise for your frozen shoulder recovery.', timer:60, yt:'pendulum+swing+exercise+frozen+shoulder+rehab' },
-  { type:'back', name:'Seated Row Motion', badge:'🪑 Seated · Upper Back', sets:'2 sets', reps:'10–12 reps, hold squeeze 3 seconds', desc:'Sit tall, extend both arms forward. Pull elbows back, squeezing shoulder blades firmly together. Hold 3 seconds. Directly strengthens muscles either side of your arthritic thoracic spine.', timer:75, yt:'seated+row+no+equipment+upper+back+exercise' },
-  { type:'back', name:'Chin Tucks', badge:'🪑 Seated · Neck & Back', sets:'2 sets', reps:'8–10 reps, hold 3–5 seconds each', desc:'Sitting tall, gently pull your chin straight back — not down — as if making a double chin. Hold. Realigns the upper spine and reduces compression on the arthritic area. Slow movements only.', timer:60, yt:'chin+tuck+exercise+neck+posture+seated', warn:'⚠️ Stop if you feel any neck pain or dizziness' },
+var SEATED = [
+  { type:'knee', name:'Seated Marching', badge:'Seated - Knee and Hip', sets:'2 sets', reps:'10 lifts each leg', desc:'Sit upright, lift one knee at a time as if marching in slow motion. Hold each lift 1 to 2 seconds then lower. Rest 30 seconds between sets.', timer:60, yt:'seated+marching+exercise+gentle+mobility' },
+  { type:'knee', name:'Seated Leg Extensions', badge:'Seated - Knee', sets:'2 sets', reps:'8 to 10 reps each leg', desc:'Straighten one leg out in front, hold for 3 seconds, lower slowly. Go only as straight as comfortable. Build to 3 sets and 12 reps as you get stronger.', timer:90, yt:'seated+leg+extension+chair+knee+strength' },
+  { type:'hip', name:'Seated Hip Opening', badge:'Seated - Hip', sets:'2 sets', reps:'Hold 20 to 30 seconds each side', desc:'Place your right ankle on your left knee. Gently let the right knee drop toward the floor. Hold without forcing. Switch sides. Rest 20 seconds between sets.', timer:30, yt:'seated+figure+four+hip+stretch+chair+gentle' },
+  { type:'knee', name:'Seated Heel Raises', badge:'Seated - Knee and Ankle', sets:'2 sets', reps:'15 reps, both feet together', desc:'Both feet flat on floor, raise both heels slowly and lower. Activates calves and improves circulation around the knee and ankle joint. Slow and controlled.', timer:45, yt:'seated+heel+raises+calf+exercise+chair' },
+  { type:'shoulder', name:'Shoulder Rolls', badge:'Seated - Shoulder', sets:'2 sets', reps:'8 forward, 8 backward', desc:'Roll both shoulders in full slow circles forward then backward. Lubricates the shoulder joint and loosens the upper back. Keep the movement smooth.', timer:40, yt:'shoulder+rolls+mobility+exercise+gentle' },
+  { type:'shoulder', name:'Pendulum Swings', badge:'Seated - Shoulder', sets:'2 sets', reps:'10 small circles each direction, each arm', desc:'Lean forward slightly in your chair. Let one arm hang loose and swing it gently in small circles like a pendulum. Do not use muscle force, let gravity do the work. This is the key exercise for your frozen shoulder recovery.', timer:60, yt:'pendulum+swing+exercise+frozen+shoulder+rehab' },
+  { type:'back', name:'Seated Row Motion', badge:'Seated - Upper Back', sets:'2 sets', reps:'10 to 12 reps, hold squeeze 3 seconds', desc:'Sit tall, extend both arms forward. Pull elbows back, squeezing shoulder blades firmly together. Hold 3 seconds. Directly strengthens muscles either side of your arthritic thoracic spine.', timer:75, yt:'seated+row+no+equipment+upper+back+exercise' },
+  { type:'back', name:'Chin Tucks', badge:'Seated - Neck and Back', sets:'2 sets', reps:'8 to 10 reps, hold 3 to 5 seconds each', desc:'Sitting tall, gently pull your chin straight back not down as if making a double chin. Hold. Realigns the upper spine and reduces compression on the arthritic area. Slow movements only.', timer:60, yt:'chin+tuck+exercise+neck+posture+seated', warn:'Stop if you feel any neck pain or dizziness' }
 ];
 
-const MWF = [
-  { type:'hip', name:'Standing Hip Circles', badge:'🧍 Standing · Hip', sets:'2 sets', reps:'5 circles each direction, each leg', desc:'Hold the back of a chair. Lift one knee slightly and draw slow, deliberate circles. Opens the hip socket gently. Do not rush — the slower the better.', timer:60, yt:'standing+hip+circles+mobility+balance+gentle' },
-  { type:'hip', name:'Side Leg Raises', badge:'🧍 Standing · Hip', sets:'2 sets', reps:'8–10 reps each side', desc:'Hold the chair for balance. Slowly raise one leg out to the side — only about 30cm off the ground. Lower slowly. Targets hip stabilisers which take load off your hip and knee joints.', timer:60, yt:'standing+side+leg+raise+hip+stabiliser+exercise' },
-  { type:'knee', name:'Mini Wall Squat', badge:'🧍 Standing · Knee & Glute', sets:'2 sets', reps:'8 reps, 20–30 degree bend only', desc:'Stand with your back lightly touching a wall. Bend just slightly — nowhere near a full squat. Pain-free range only. Build depth gradually week by week as your knees get stronger.', timer:60, yt:'mini+wall+squat+gentle+knee+rehabilitation', warn:'⚠️ Only go as deep as is completely pain-free' },
-  { type:'shoulder', name:'Shoulder Blade Squeezes', badge:'🧍 Standing · Shoulder & Back', sets:'2 sets', reps:'10 reps, hold 5 seconds each', desc:'Stand or sit tall. Squeeze your shoulder blades together and hold for 5 seconds. Directly activates the postural muscles around your arthritic thoracic vertebrae. One of the most important exercises for you.', timer:70, yt:'shoulder+blade+squeeze+posture+upper+back+exercise' },
-  { type:'shoulder', name:'Wall Crawls', badge:'🧍 Standing · Shoulder', sets:'2 sets', reps:'5 reps each arm, go as high as comfortable', desc:'Stand facing the wall. Place your fingertips on the wall at hip height. Slowly walk your fingers upward only as far as comfortable — stop before any pain. Hold 2 seconds at the top, then walk back down. This gradually builds back your shoulder range after frozen shoulder.', timer:60, yt:'wall+crawl+exercise+frozen+shoulder+range+of+motion', warn:'⚠️ Never push through pain — only go to your comfortable limit' },
-  { type:'back', name:'Wall Angels', badge:'🧍 Standing · Back & Shoulder', sets:'2 sets', reps:'8–10 reps, slow and controlled', desc:'Stand with your back lightly against a wall, arms bent at 90 degrees like a goalpost. Slowly slide your arms upward along the wall, then back down. Improves thoracic mobility and posture together.', timer:75, yt:'wall+angels+exercise+thoracic+mobility+posture', warn:'⚠️ Keep movement slow — no sudden movements on the upper spine' },
-  { type:'elbow', name:'Elbow Flexion and Extension', badge:'🪑 Seated · Elbow', sets:'2 sets', reps:'10 reps each arm', desc:'Slowly bend your arm all the way up, then straighten it back out fully. One arm at a time. Restores range of motion and pumps synovial fluid through the joint — exactly what stiff elbows need.', timer:60, yt:'elbow+flexion+extension+mobility+exercise+stiffness' },
-  { type:'elbow', name:'Forearm Rotation', badge:'🪑 Seated · Elbow', sets:'2 sets', reps:'10 reps each arm', desc:'Bend your elbow to 90 degrees with your arm at your side. Slowly rotate your palm to face upward, then downward — like slowly turning a door handle. Mobilises the elbow joint directly.', timer:60, yt:'forearm+pronation+supination+elbow+mobility+exercise' },
-  { type:'neck', name:'Neck Side Tilts', badge:'🪑 Seated · Neck', sets:'2 sets', reps:'Hold 15–20 seconds each side', desc:'Sit tall, slowly tilt your right ear toward your right shoulder. Do not raise your shoulder to meet it — let gravity do the work gently. Hold then switch sides. Rest 15 seconds between sets.', timer:20, yt:'neck+side+tilt+stretch+gentle+stiffness+relief', warn:'⚠️ Never force or push the head down' },
-  { type:'neck', name:'Slow Neck Rotations', badge:'🪑 Seated · Neck', sets:'2 sets', reps:'5 reps each side', desc:'Turn your head slowly to the left as far as comfortable — like checking your blind spot when driving. Hold 2–3 seconds. Return to centre, repeat to the right. Never jerk or rush.', timer:50, yt:'gentle+neck+rotation+exercise+stiffness+relief+seated', warn:'⚠️ Stop immediately if you feel dizziness or any sharp sensation' },
-  { type:'neck', name:'Neck Flexion Stretch', badge:'🪑 Seated · Neck', sets:'2 sets', reps:'Hold 15–20 seconds', desc:'Gently lower your chin toward your chest. Do not push or pull — just let the weight of your head create a light stretch at the back of the neck. Releases the upper cervical and thoracic junction.', timer:20, yt:'neck+flexion+stretch+upper+back+cervical+gentle', warn:'⚠️ Keep it gentle — no forcing chin to chest' },
-  { type:'ankle', name:'Ankle Circles', badge:'🪑 Seated · Ankle', sets:'2 sets', reps:'10 circles each direction, each foot', desc:'Lift one foot off the floor and draw slow full circles with your foot — both clockwise and anti-clockwise. Lubricates the ankle joint and begins restoring flexibility. Keep the movement smooth and full.', timer:60, yt:'ankle+circles+mobility+exercise+seated+gentle' },
-  { type:'ankle', name:'Heel-to-Toe Rocking', badge:'🧍 Standing · Ankle', sets:'2 sets', reps:'10 reps', desc:'Hold the chair for balance. Rock forward onto your toes slowly, then rock back onto your heels. This builds the full ankle chain — essential for your stability on the treadmill. Start small and increase range as it gets easier.', timer:50, yt:'heel+to+toe+rocking+ankle+strength+balance+exercise' },
-  { type:'ankle', name:'Single Leg Balance', badge:'🧍 Standing · Ankle & Balance', sets:'2 sets', reps:'Hold 10–20 seconds each leg', desc:'Hold the chair lightly for safety. Stand on one foot. Even just attempting this builds ankle stabiliser strength very quickly. If wobbling a lot, keep a finger on the chair — reduce support gradually over weeks.', timer:20, yt:'single+leg+balance+ankle+stability+exercise+beginners', warn:'⚠️ Keep chair within reach at all times for safety' },
+var MWF = [
+  { type:'hip', name:'Standing Hip Circles', badge:'Standing - Hip', sets:'2 sets', reps:'5 circles each direction, each leg', desc:'Hold the back of a chair. Lift one knee slightly and draw slow deliberate circles. Opens the hip socket gently. The slower the better.', timer:60, yt:'standing+hip+circles+mobility+balance+gentle' },
+  { type:'hip', name:'Side Leg Raises', badge:'Standing - Hip', sets:'2 sets', reps:'8 to 10 reps each side', desc:'Hold the chair for balance. Slowly raise one leg out to the side about 30cm off the ground. Lower slowly. Targets hip stabilisers which take load off your hip and knee joints.', timer:60, yt:'standing+side+leg+raise+hip+stabiliser+exercise' },
+  { type:'knee', name:'Mini Wall Squat', badge:'Standing - Knee and Glute', sets:'2 sets', reps:'8 reps, very slight bend only', desc:'Stand with your back lightly touching a wall. Bend just slightly, nowhere near a full squat. Pain-free range only. Build depth gradually week by week as your knees get stronger.', timer:60, yt:'mini+wall+squat+gentle+knee+rehabilitation', warn:'Only go as deep as is completely pain-free' },
+  { type:'shoulder', name:'Shoulder Blade Squeezes', badge:'Standing - Shoulder and Back', sets:'2 sets', reps:'10 reps, hold 5 seconds each', desc:'Stand or sit tall. Squeeze your shoulder blades together and hold for 5 seconds. Directly activates the postural muscles around your arthritic thoracic vertebrae. One of the most important exercises for you.', timer:70, yt:'shoulder+blade+squeeze+posture+upper+back+exercise' },
+  { type:'shoulder', name:'Wall Crawls', badge:'Standing - Shoulder', sets:'2 sets', reps:'5 reps each arm, go as high as comfortable only', desc:'Stand facing the wall. Place your fingertips on the wall at hip height. Slowly walk your fingers upward only as far as comfortable, stop before any pain. Hold 2 seconds at the top then walk back down. Gradually rebuilds your shoulder range after frozen shoulder.', timer:60, yt:'wall+crawl+exercise+frozen+shoulder+range+of+motion', warn:'Never push through pain, only go to your comfortable limit' },
+  { type:'back', name:'Wall Angels', badge:'Standing - Back and Shoulder', sets:'2 sets', reps:'8 to 10 reps, slow and controlled', desc:'Stand with your back lightly against a wall, arms bent at 90 degrees like a goalpost. Slowly slide your arms upward along the wall then back down. Improves thoracic mobility and posture together.', timer:75, yt:'wall+angels+exercise+thoracic+mobility+posture', warn:'Keep movement slow, no sudden movements on the upper spine' },
+  { type:'elbow', name:'Elbow Flexion and Extension', badge:'Seated - Elbow', sets:'2 sets', reps:'10 reps each arm', desc:'Slowly bend your arm all the way up then straighten it back out fully. One arm at a time. Restores range of motion and pumps synovial fluid through the joint, exactly what stiff elbows need.', timer:60, yt:'elbow+flexion+extension+mobility+exercise+stiffness' },
+  { type:'elbow', name:'Forearm Rotation', badge:'Seated - Elbow', sets:'2 sets', reps:'10 reps each arm', desc:'Bend your elbow to 90 degrees with your arm at your side. Slowly rotate your palm to face upward then downward like slowly turning a door handle. Mobilises the elbow joint directly.', timer:60, yt:'forearm+pronation+supination+elbow+mobility+exercise' },
+  { type:'neck', name:'Neck Side Tilts', badge:'Seated - Neck', sets:'2 sets', reps:'Hold 15 to 20 seconds each side', desc:'Sit tall, slowly tilt your right ear toward your right shoulder. Do not raise your shoulder to meet it, let gravity do the work gently. Hold then switch sides.', timer:20, yt:'neck+side+tilt+stretch+gentle+stiffness+relief', warn:'Never force or push the head down' },
+  { type:'neck', name:'Slow Neck Rotations', badge:'Seated - Neck', sets:'2 sets', reps:'5 reps each side', desc:'Turn your head slowly to the left as far as comfortable like checking your blind spot when driving. Hold 2 to 3 seconds. Return to centre then repeat to the right. Never jerk or rush.', timer:50, yt:'gentle+neck+rotation+exercise+stiffness+relief+seated', warn:'Stop immediately if you feel dizziness or any sharp sensation' },
+  { type:'neck', name:'Neck Flexion Stretch', badge:'Seated - Neck', sets:'2 sets', reps:'Hold 15 to 20 seconds', desc:'Gently lower your chin toward your chest. Do not push or pull, just let the weight of your head create a light stretch at the back of the neck. Releases the upper cervical and thoracic junction.', timer:20, yt:'neck+flexion+stretch+upper+back+cervical+gentle', warn:'Keep it gentle, no forcing chin to chest' },
+  { type:'ankle', name:'Ankle Circles', badge:'Seated - Ankle', sets:'2 sets', reps:'10 circles each direction, each foot', desc:'Lift one foot off the floor and draw slow full circles with your foot both clockwise and anti-clockwise. Lubricates the ankle joint and begins restoring flexibility. Keep the movement smooth and full.', timer:60, yt:'ankle+circles+mobility+exercise+seated+gentle' },
+  { type:'ankle', name:'Heel-to-Toe Rocking', badge:'Standing - Ankle', sets:'2 sets', reps:'10 reps', desc:'Hold the chair for balance. Rock forward onto your toes slowly then rock back onto your heels. Builds the full ankle chain, essential for your stability on the treadmill.', timer:50, yt:'heel+to+toe+rocking+ankle+strength+balance+exercise' },
+  { type:'ankle', name:'Single Leg Balance', badge:'Standing - Ankle and Balance', sets:'2 sets', reps:'Hold 10 to 20 seconds each leg', desc:'Hold the chair lightly for safety. Stand on one foot. Even just attempting this builds ankle stabiliser strength very quickly. Keep a finger on the chair and reduce support gradually over weeks.', timer:20, yt:'single+leg+balance+ankle+stability+exercise+beginners', warn:'Keep chair within reach at all times for safety' }
 ];
 
-// Sunday = all exercises combined, no treadmill
-const SUNDAY = [...SEATED, ...MWF];
+var SUNDAY = SEATED.concat(MWF);
 
-function card(ex, day) {
-  const isTreadmill = ex.treadmill;
-  const cls = isTreadmill ? 'treadmill-card' : 'ex-card ' + (ex.type || '');
-  const circleStyle = isTreadmill ? 'style="border-color:var(--gold)"' : '';
-  const nameStyle = isTreadmill ? 'style="color:var(--gold);font-size:1.05rem;font-weight:700;margin-bottom:4px;"' : 'class="ex-name"';
-  const warnHTML = ex.warn ? `<div class="warn">${ex.warn}</div>` : '';
-  const timerLabel = ex.timer >= 60 ? Math.floor(ex.timer/60) + ' min timer' : ex.timer + 's timer';
-  return `<div class="${cls}" onclick="toggle(this,'${day}')">
-    <div class="card-inner">
-      <div class="circle" ${circleStyle}>${SVG}</div>
-      <div class="card-body">
-        <div class="badge">${ex.badge}</div>
-        <div ${nameStyle}>${ex.name}</div>
-        <div class="sets-reps">Sets: ${ex.sets} &nbsp;|&nbsp; Reps/Time: <span>${ex.reps}</span></div>
-        <div class="ex-desc">${ex.desc}</div>
-        ${warnHTML}
-        <div class="btn-row" onclick="event.stopPropagation()">
-          <button class="timer-btn" onclick="startTimer(this,${ex.timer},event)">⏱ ${timerLabel}</button>
-          <a class="yt-btn" href="https://www.youtube.com/results?search_query=${ex.yt}" target="_blank">▶ YouTube</a>
-        </div>
-      </div>
-    </div>
-  </div>`;
+var dayPcts = { mon:0, tue:0, wed:0, thu:0, fri:0, sat:0, sun:0 };
+var timers = {};
+
+function makeCard(ex, day) {
+  var isTM = ex.treadmill;
+  var cls = isTM ? 'treadmill-card' : ('ex-card ' + ex.type);
+  var warnHTML = ex.warn ? '<div class="warn">⚠️ ' + ex.warn + '</div>' : '';
+  var secs = ex.timer;
+  var timerLabel = secs >= 60 ? Math.floor(secs/60) + ' min timer' : secs + 's timer';
+  var nameColor = isTM ? 'color:var(--gold);' : '';
+  return '<div class="' + cls + '" onclick="toggleCard(this,\'' + day + '\')">' +
+    '<div class="card-inner">' +
+      '<div class="circle" ' + (isTM ? 'style="border-color:var(--gold)"' : '') + '>' + SVG + '</div>' +
+      '<div class="card-body">' +
+        '<div class="badge">' + ex.badge + '</div>' +
+        '<div class="ex-name" style="' + nameColor + '">' + ex.name + '</div>' +
+        '<div class="sets-reps">Sets: ' + ex.sets + ' &nbsp;|&nbsp; Reps / Time: <span>' + ex.reps + '</span></div>' +
+        '<div class="ex-desc">' + ex.desc + '</div>' +
+        warnHTML +
+        '<div class="btn-row" onclick="event.stopPropagation()">' +
+          '<button class="timer-btn" data-sec="' + secs + '" onclick="startTimer(this,' + secs + ',event)">⏱ ' + timerLabel + '</button>' +
+          '<a class="yt-btn" href="https://www.youtube.com/results?search_query=' + ex.yt + '" target="_blank">▶ YouTube</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
 }
 
 function secLabel(text, color) {
-  return `<div class="sec-label" style="color:${color}">${text}</div>`;
+  return '<div class="sec-label" style="color:' + color + '">' + text + '</div>';
 }
 
-function buildMWF(day) {
-  const el = document.getElementById('ex-' + day);
-  let html = secLabel('Warm Up First', 'var(--gold)') + card(TREADMILL, day);
-  html += secLabel('Standing + Shoulder + Elbow + Neck + Ankle', '#60a5fa');
-  MWF.forEach(ex => { html += card(ex, day); });
+function buildDay(day, list, sections) {
+  var el = document.getElementById('ex-' + day);
+  if (!el) return;
+  var html = '';
+  sections.forEach(function(sec) {
+    html += secLabel(sec.title, sec.color);
+    sec.items.forEach(function(ex) { html += makeCard(ex, day); });
+  });
   el.innerHTML = html;
   updateProgress(day);
 }
 
-function buildSeated(day) {
-  const el = document.getElementById('ex-' + day);
-  let html = secLabel('Warm Up First', 'var(--gold)') + card(TREADMILL, day);
-  html += secLabel('Seated Exercises', '#f472b6');
-  SEATED.forEach(ex => { html += card(ex, day); });
-  el.innerHTML = html;
-  updateProgress(day);
+buildDay('mon', null, [
+  { title:'Warm Up First', color:'var(--gold)', items:[TREADMILL] },
+  { title:'Standing + Shoulder + Elbow + Neck + Ankle', color:'#60a5fa', items:MWF }
+]);
+buildDay('wed', null, [
+  { title:'Warm Up First', color:'var(--gold)', items:[TREADMILL] },
+  { title:'Standing + Shoulder + Elbow + Neck + Ankle', color:'#60a5fa', items:MWF }
+]);
+buildDay('fri', null, [
+  { title:'Warm Up First', color:'var(--gold)', items:[TREADMILL] },
+  { title:'Standing + Shoulder + Elbow + Neck + Ankle', color:'#60a5fa', items:MWF }
+]);
+buildDay('tue', null, [
+  { title:'Warm Up First', color:'var(--gold)', items:[TREADMILL] },
+  { title:'Seated Exercises — Lighter Day', color:'#f472b6', items:SEATED }
+]);
+buildDay('thu', null, [
+  { title:'Warm Up First', color:'var(--gold)', items:[TREADMILL] },
+  { title:'Seated Exercises — Lighter Day', color:'#f472b6', items:SEATED }
+]);
+buildDay('sat', null, [
+  { title:'Warm Up First', color:'var(--gold)', items:[TREADMILL] },
+  { title:'Seated Exercises — Lighter Day', color:'#f472b6', items:SEATED }
+]);
+buildDay('sun', null, [
+  { title:'Walking at work replaces treadmill today', color:'var(--gold)', items:[] },
+  { title:'Full Combined Routine — All Exercises', color:'#4ade80', items:SUNDAY }
+]);
+
+// Add walking note for Sunday
+var sunEl = document.getElementById('ex-sun');
+if (sunEl) {
+  var walkNote = '<div class="treadmill-card" style="opacity:0.7;cursor:default;margin-bottom:10px;">' +
+    '<div class="card-inner">' +
+      '<div class="circle" style="border-color:var(--gold)"></div>' +
+      '<div class="card-body">' +
+        '<div class="badge">Walking</div>' +
+        '<div class="ex-name" style="color:var(--gold)">Walking at Work — Replaces Treadmill</div>' +
+        '<div class="sets-reps">Your movement at work counts as your warm-up cardio today.</div>' +
+        '<div class="ex-desc">Stay upright, keep posture tall, let arms swing naturally. Every step counts.</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+  sunEl.insertAdjacentHTML('afterbegin', walkNote);
 }
 
-function buildSunday() {
-  const el = document.getElementById('ex-sun');
-  let html = secLabel('Walking at work replaces treadmill today', 'var(--gold)');
-  html += `<div class="treadmill-card" style="cursor:default;opacity:0.6;">
-    <div class="card-inner">
-      <div class="circle" style="border-color:var(--gold)"></div>
-      <div class="card-body">
-        <div class="badge">🚶 Walking</div>
-        <div style="color:var(--gold);font-weight:700;font-size:1rem;margin-bottom:4px;">Walking at Work — Replaces Treadmill</div>
-        <div class="sets-reps">Your movement at work counts as your warm-up cardio today.</div>
-        <div class="ex-desc">Stay upright, keep posture tall, let arms swing naturally. Every step counts.</div>
-      </div>
-    </div>
-  </div>`;
-  html += secLabel('Full Combined Routine — All Exercises', '#4ade80');
-  SUNDAY.forEach(ex => { html += card(ex, 'sun'); });
-  el.innerHTML = html;
-  updateProgress('sun');
+// SHOW DAY — this is the fixed tab switcher
+function showDay(day) {
+  var allPanels = document.querySelectorAll('.panel');
+  for (var i = 0; i < allPanels.length; i++) {
+    allPanels[i].classList.remove('active');
+  }
+  var allTabs = document.querySelectorAll('.tab');
+  for (var j = 0; j < allTabs.length; j++) {
+    allTabs[j].classList.remove('active');
+  }
+  var panel = document.getElementById('panel-' + day);
+  var tab = document.getElementById('tab-' + day);
+  if (panel) panel.classList.add('active');
+  if (tab) tab.classList.add('active');
 }
 
-['mon','wed','fri'].forEach(buildMWF);
-['tue','thu','sat'].forEach(buildSeated);
-buildSunday();
+// Open today's day automatically
+var dayNames = ['sun','mon','tue','wed','thu','fri','sat'];
+showDay(dayNames[new Date().getDay()]);
 
-// TABS
-const DAYS = ['sun','mon','tue','wed','thu','fri','sat'];
-function showDay(id) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('panel-' + id).classList.add('active');
-}
-showDay(DAYS[new Date().getDay()]);
-
-// TOGGLE
-function toggle(card, day) {
-  if (card.querySelector('.badge') && card.querySelector('.badge').textContent.includes('Walking')) return;
+// TOGGLE CARD
+function toggleCard(card, day) {
   card.classList.toggle('done');
   updateProgress(day);
 }
 
 // PROGRESS
-const dayPcts = { mon:0, tue:0, wed:0, thu:0, fri:0, sat:0, sun:0 };
-
 function updateProgress(day) {
-  const panel = document.getElementById('panel-' + day);
-  const all = panel.querySelectorAll('.ex-card, .treadmill-card').length;
-  const done = panel.querySelectorAll('.ex-card.done, .treadmill-card.done').length;
-  const pct = all ? Math.round(done / all * 100) : 0;
+  var panel = document.getElementById('panel-' + day);
+  if (!panel) return;
+  var all = panel.querySelectorAll('.ex-card, .treadmill-card').length;
+  var done = panel.querySelectorAll('.ex-card.done, .treadmill-card.done').length;
+  var pct = all > 0 ? Math.round(done / all * 100) : 0;
   dayPcts[day] = pct;
-
-  const pctEl = document.getElementById('pct-' + day);
-  const barEl = document.getElementById('bar-' + day);
-  const doneEl = document.getElementById('done-' + day);
+  var pctEl = document.getElementById('pct-' + day);
+  var barEl = document.getElementById('bar-' + day);
+  var doneEl = document.getElementById('done-' + day);
+  var tdEl = document.getElementById('td-' + day);
   if (pctEl) pctEl.textContent = pct + '%';
   if (barEl) barEl.style.width = pct + '%';
   if (doneEl) doneEl.style.display = pct === 100 ? 'block' : 'none';
-
-  // Update tracker grid
-  const tdEl = document.getElementById('td-' + day);
   if (tdEl) {
     tdEl.textContent = pct > 0 ? pct + '%' : '—';
     tdEl.className = 'td-pct' + (pct === 100 ? ' done-full' : pct > 0 ? ' done-part' : '');
   }
-
-  // Weekly average
-  const vals = Object.values(dayPcts).filter(v => v > 0);
-  const avg = vals.length ? Math.round(vals.reduce((a,b) => a+b, 0) / vals.length) : 0;
-  document.getElementById('weekly-avg').textContent = avg > 0 ? avg + '%' : '—';
+  var vals = [];
+  var keys = ['mon','tue','wed','thu','fri','sat','sun'];
+  for (var k = 0; k < keys.length; k++) {
+    if (dayPcts[keys[k]] > 0) vals.push(dayPcts[keys[k]]);
+  }
+  var avg = vals.length > 0 ? Math.round(vals.reduce(function(a,b){return a+b;},0) / vals.length) : 0;
+  var avgEl = document.getElementById('weekly-avg');
+  if (avgEl) avgEl.textContent = avg > 0 ? avg + '%' : '—';
 }
 
-function copyForExcel() {
-  const days = ['mon','tue','wed','thu','fri','sat','sun'];
-  const labels = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  let text = 'Day\tCompletion %\n';
-  days.forEach((d, i) => { text += labels[i] + '\t' + (dayPcts[d] || 0) + '%\n'; });
-  const vals = Object.values(dayPcts).filter(v => v > 0);
-  const avg = vals.length ? Math.round(vals.reduce((a,b) => a+b,0) / vals.length) : 0;
-  text += 'Weekly Average\t' + avg + '%';
-  navigator.clipboard.writeText(text).then(() => {
-    alert('Copied! Paste into Excel with Ctrl+V or Cmd+V');
-  }).catch(() => {
-    alert('Could not copy automatically. Screenshot the tracker instead.');
-  });
-}
-
-// RESET
+// RESET DAY
 function resetDay(day) {
-  const panel = document.getElementById('panel-' + day);
-  panel.querySelectorAll('.ex-card, .treadmill-card').forEach(c => c.classList.remove('done'));
-  panel.querySelectorAll('.timer-btn').forEach(b => {
-    if (timers.has(b)) { clearInterval(timers.get(b)); timers.delete(b); }
-    b.classList.remove('running');
-    const s = parseInt(b.dataset.sec || 0);
-    if (s) b.textContent = '⏱ ' + (s >= 60 ? Math.floor(s/60)+' min' : s+'s') + ' timer';
-  });
+  var panel = document.getElementById('panel-' + day);
+  if (!panel) return;
+  var cards = panel.querySelectorAll('.ex-card, .treadmill-card');
+  for (var i = 0; i < cards.length; i++) cards[i].classList.remove('done');
+  var btns = panel.querySelectorAll('.timer-btn');
+  for (var j = 0; j < btns.length; j++) {
+    var btn = btns[j];
+    var id = btn.dataset.timerId;
+    if (id && timers[id]) { clearInterval(timers[id]); delete timers[id]; }
+    btn.classList.remove('running');
+    var s = parseInt(btn.dataset.sec || 0);
+    if (s) btn.textContent = '⏱ ' + (s >= 60 ? Math.floor(s/60)+' min' : s+'s') + ' timer';
+  }
   dayPcts[day] = 0;
   updateProgress(day);
 }
 
 // TIMERS
-const timers = new Map();
+var timerCount = 0;
 function startTimer(btn, seconds, event) {
   event.stopPropagation();
-  btn.dataset.sec = seconds;
-  if (timers.has(btn)) {
-    clearInterval(timers.get(btn));
-    timers.delete(btn);
+  var id = btn.dataset.timerId;
+  if (id && timers[id]) {
+    clearInterval(timers[id]);
+    delete timers[id];
     btn.classList.remove('running');
     btn.textContent = '⏱ ' + (seconds >= 60 ? Math.floor(seconds/60)+' min' : seconds+'s') + ' timer';
     return;
   }
+  timerCount++;
+  var newId = 'timer_' + timerCount;
+  btn.dataset.timerId = newId;
   btn.classList.add('running');
-  let r = seconds;
-  const fmt = s => s >= 60 ? Math.floor(s/60)+'m '+(s%60 ? s%60+'s' : '') : s+'s';
+  var r = seconds;
+  function fmt(s) { return s >= 60 ? Math.floor(s/60)+'m '+(s%60 > 0 ? s%60+'s' : '') : s+'s'; }
   btn.textContent = '⏹ ' + fmt(r);
-  const iv = setInterval(() => {
+  timers[newId] = setInterval(function() {
     r--;
     if (r > 0) {
       btn.textContent = '⏹ ' + fmt(r);
     } else {
-      btn.textContent = '✅ Done!';
-      clearInterval(iv); timers.delete(btn); btn.classList.remove('running');
-      setTimeout(() => {
+      btn.textContent = 'Done!';
+      clearInterval(timers[newId]);
+      delete timers[newId];
+      btn.classList.remove('running');
+      setTimeout(function() {
         btn.textContent = '⏱ ' + (seconds >= 60 ? Math.floor(seconds/60)+' min' : seconds+'s') + ' timer';
       }, 3000);
     }
   }, 1000);
-  timers.set(btn, iv);
+}
+
+// COPY FOR EXCEL
+function copyForExcel() {
+  var days = ['mon','tue','wed','thu','fri','sat','sun'];
+  var labels = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  var text = 'Day\tCompletion %\n';
+  for (var i = 0; i < days.length; i++) {
+    text += labels[i] + '\t' + (dayPcts[days[i]] || 0) + '%\n';
+  }
+  var vals = [];
+  for (var k = 0; k < days.length; k++) { if (dayPcts[days[k]] > 0) vals.push(dayPcts[days[k]]); }
+  var avg = vals.length > 0 ? Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length) : 0;
+  text += 'Weekly Average\t' + avg + '%';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      alert('Copied! Paste into Excel with Ctrl+V or Cmd+V');
+    }).catch(function() {
+      alert('Could not copy. Screenshot the tracker instead.');
+    });
+  } else {
+    alert('Copy not supported on this browser. Screenshot the tracker instead.');
+  }
 }
 </script>
 </body>
